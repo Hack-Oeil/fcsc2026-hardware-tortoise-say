@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head lang="zh">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - Les CTFs de Cyrhades</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 检查窗口是否在 iframe 中
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // 启用代码高亮:
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js non chargé !");
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>挑战 #659</h3>
+                            <h2 class="section-title">Tortoise Say</h2>
+                            <p>
+继 Shrimp Say 之后，Tortoise Say 来了！
+<br /><br />
+Tortoise Say 是一个基于电子墨水屏（e-Ink）技术的革命性嵌入式系统。一只绘制的乌龟正急着向您展示一个秘密。
+<br /><br />
+我们为您提供了使用逻辑分析仪在乌龟显示 flag 时捕获的与屏幕通信的数据。所使用的屏幕是 <a href="https://www.waveshare.com/2.9inch-e-paper-module.htm">Waveshare 2.9inch e-paper V2</a>。
+<br /><br />
+在逻辑分析仪上测量的引脚为：
+<br /><br />
+<ul>
+    <li><code>D0</code> : <code>DIN</code></li>
+    <li><code>D1</code> : <code>CLK</code></li>
+    <li><code>D2</code> : <code>CS</code></li>
+    <li><code>D3</code> : <code>DC</code></li>
+    <li><code>D4</code> : <code>RST</code></li>
+    <li><code>D5</code> : <code>BUSY</code></li>
+</ul>
+<br /><br />
+<em>您能找到乌龟的秘密吗？</em>
+<br /><br />
+<img src="assets/images/tortoise-say.jpg">
+                            </p>
+                            <h4>需要研究的文件:</h4>
+                            <p>../files/tortoise-say.vcd.tar.xz</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                官方链接:
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/hardware/fcsc2026-hardware-tortoise-say/">https://hackropole.fr/fr/challenges/hardware/fcsc2026-hardware-tortoise-say/</a>
+                                <br />
+                                作者: ElyKar / erdnaxe
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>学习</h3>
+                            <h2 class="section-title">文档与视频</h2>
+                            <p class="section-subtitle">
+                                目前暂无文档
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>帮助</h3>
+                            <h2 class="section-title">建议与提示</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">Discord
+                                    讨论帖</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="返回顶部" title="返回顶部"></a>
+    </div>
+</body>
+
+</html>

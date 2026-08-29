@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head lang="pt">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - Les CTFs de Cyrhades</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Verifica se a janela está em um iframe
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // Ativa o destaque de sintaxe:
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js non chargé !");
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Desafio #659</h3>
+                            <h2 class="section-title">Tortoise Say</h2>
+                            <p>
+Depois do Shrimp Say, aqui está o Tortoise Say!
+<br /><br />
+O Tortoise Say é um sistema embarcado revolucionário baseado na tecnologia e-Ink. Uma tartaruga desenhada apressa-se para lhe mostrar um segredo.
+<br /><br />
+Disponibilizamos uma captura realizada com analisador lógico da comunicação com a tela enquanto a tartaruga estava exibindo a flag. A tela utilizada é uma <a href="https://www.waveshare.com/2.9inch-e-paper-module.htm">Waveshare 2.9inch e-paper V2</a>.
+<br /><br />
+Os pinos medidos no analisador lógico são:
+<br /><br />
+<ul>
+    <li><code>D0</code> : <code>DIN</code></li>
+    <li><code>D1</code> : <code>CLK</code></li>
+    <li><code>D2</code> : <code>CS</code></li>
+    <li><code>D3</code> : <code>DC</code></li>
+    <li><code>D4</code> : <code>RST</code></li>
+    <li><code>D5</code> : <code>BUSY</code></li>
+</ul>
+<br /><br />
+<em>Conseguirá descobrir o segredo da tartaruga?</em>
+<br /><br />
+<img src="assets/images/tortoise-say.jpg">
+                            </p>
+                            <h4>Ficheiro a estudar:</h4>
+                            <p>../files/tortoise-say.vcd.tar.xz</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                Link oficial:
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/hardware/fcsc2026-hardware-tortoise-say/">https://hackropole.fr/fr/challenges/hardware/fcsc2026-hardware-tortoise-say/</a>
+                                <br />
+                                Autores: ElyKar / erdnaxe
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Aprendizagem</h3>
+                            <h2 class="section-title">Documentações e Vídeos</h2>
+                            <p class="section-subtitle">
+                                Nenhuma documentação no momento
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Ajuda</h3>
+                            <h2 class="section-title">Conselhos e dicas</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">Tópico
+                                    no Discord</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="Voltar ao topo da página" title="Voltar ao topo"></a>
+    </div>
+</body>
+
+</html>

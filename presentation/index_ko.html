@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head lang="ko">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - Les CTFs de Cyrhades</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 창이 iframe 내에 있는지 확인
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // 구문 강조 활성화:
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js non chargé !");
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>챌린지 #659</h3>
+                            <h2 class="section-title">Tortoise Say</h2>
+                            <p>
+Shrimp Say에 이어, Tortoise Say를 소개합니다!
+<br /><br />
+Tortoise Say는 e-Ink 기술을 기반으로 한 혁신적인 임베디드 시스템입니다. 그려진 거북이가 여러분에게 비밀을 보여주기 위해 서두르고 있습니다.
+<br /><br />
+거북이가 플래그를 표시하고 있을 때 화면과의 통신을 로직 분석기로 캡처한 데이터를 제공합니다. 사용된 디스플레이는 <a href="https://www.waveshare.com/2.9inch-e-paper-module.htm">Waveshare 2.9inch e-paper V2</a>입니다.
+<br /><br />
+로직 분석기에서 측정된 핀은 다음과 같습니다:
+<br /><br />
+<ul>
+    <li><code>D0</code> : <code>DIN</code></li>
+    <li><code>D1</code> : <code>CLK</code></li>
+    <li><code>D2</code> : <code>CS</code></li>
+    <li><code>D3</code> : <code>DC</code></li>
+    <li><code>D4</code> : <code>RST</code></li>
+    <li><code>D5</code> : <code>BUSY</code></li>
+</ul>
+<br /><br />
+<em>거북이의 비밀을 찾아낼 수 있을까요?</em>
+<br /><br />
+<img src="assets/images/tortoise-say.jpg">
+                            </p>
+                            <h4>분석할 파일:</h4>
+                            <p>../files/tortoise-say.vcd.tar.xz</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                공식 링크:
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/hardware/fcsc2026-hardware-tortoise-say/">https://hackropole.fr/fr/challenges/hardware/fcsc2026-hardware-tortoise-say/</a>
+                                <br />
+                                작성자: ElyKar / erdnaxe
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>학습</h3>
+                            <h2 class="section-title">문서 및 비디오</h2>
+                            <p class="section-subtitle">
+                                현재 제공되는 문서가 없습니다
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>도움말</h3>
+                            <h2 class="section-title">팁 및 힌트</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">Discord
+                                    스레드</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="페이지 맨 위로 이동" title="맨 위로 이동"></a>
+    </div>
+</body>
+
+</html>
